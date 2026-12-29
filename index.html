@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文言語譯練習室</title>
+  <style>
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      background: #f7f4ed;
+      color: #333;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #00000012;
+    }
+
+    h1 { color: #526b50; }
+
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 120px;
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #526b50;
+      color: white;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: left;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>文言語譯練習室</h1>
+    <p>DSE 十二篇指定文言經典語譯練習</p>
+
+    <h2>《出師表》</h2>
+
+    <p>請將以下句子翻譯成白話文：</p>
+
+    <h3>先帝不以臣卑鄙，猥自枉屈。</h3>
+
+    <textarea id="answer" placeholder="在這裡輸入你的語譯……"></textarea>
+
+    <button onclick="checkAnswer()">提交答案</button>
+
+    <div id="result" aria-live="polite"></div>
+  </main>
+
+  <script>
+    function checkAnswer() {
+      const answer = document.getElementById("answer").value.trim();
+      const result = document.getElementById("result");
+
+      if (!answer) {
+        result.textContent = "請先輸入你的答案。";
+        return;
+      }
+
+      result.innerHTML = `
+        <h3>參考語譯</h3>
+        <p>先帝不因為我身分低微、見識淺陋，
+        反而屈尊親自來拜訪我。</p>
+
+        <h3>評分要點</h3>
+        <ul>
+          <li>不以：不因為</li>
+          <li>卑鄙：身分低微、見識淺陋</li>
+          <li>猥自枉屈：屈尊親自來訪</li>
+        </ul>
+
+        <p><strong>注意：</strong>
+        目前是示範版本，尚未啟用自動評分。</p>
+      `;
+    }
+  </script>
+</body>
+</html>
