@@ -139,13 +139,69 @@ DSE 十二篇指定文言經典語譯練習
 ></textarea>
 
 <button type="button" 
-  onclick="alert('按鈕運作正常！')">
+  onclick="checkAnswer()">
 提交答案
 </button>
 
 <div id="result" aria-live="polite"></div>
 
 </main>
+function checkAnswer() {
+  const answer = document.getElementById("answer").value.trim();
+  const mode = document.getElementById("mode").value;
+  const result = document.getElementById("result");
+
+  if (!answer) {
+    result.textContent = "請先輸入語譯答案。";
+    return;
+  }
+
+  const normalized = answer.replace(/[，。！？；：、\s]/g, "");
+
+  const rules = [
+    {
+      name: "不以",
+      meaning: "不因為",
+      phrases: ["不因為", "沒有因為", "不因", "並不因為"]
+    },
+    {
+      name: "卑鄙",
+      meaning: "身分低微、見識淺陋",
+      phrases: ["身分低微", "身份低微", "地位低微", "見識淺陋", "見識短淺"]
+    },
+    {
+      name: "猥自枉屈",
+      meaning: "屈尊親自來拜訪",
+      phrases: ["屈尊", "降低身分", "親自", "拜訪", "探訪"]
+    }
+  ];
+
+  let score = 0;
+  let feedback = "";
+
+  rules.forEach(rule => {
+    const matched = rule.phrases.some(
+      phrase => normalized.includes(phrase)
+    );
+
+    if (matched) {
+      score++;
+      feedback += `<p>✓ ${rule.name}：初步符合要點（1分）</p>`;
+    } else {
+      feedback += `<p>△ ${rule.name}：未確認符合要點（0分），參考：${rule.meaning}</p>`;
+    }
+  });
+
+  result.innerHTML = `
+    <h2>批改結果</h2>
+    <p>模式：${mode === "strict" ? "DSE 嚴格模式" : "日常學習模式"}</p>
+    <h3>初步得分：${score} / 3</h3>
+    ${feedback}
+    <h3>參考語譯</h3>
+    <p>先帝不因為我身分低微、見識淺陋，反而屈尊親自來拜訪我。</p>
+    <p>注意：這是關鍵詞比對示範，並非考評局正式評分。</p>
+  `;
+}
 
 <script>
 
