@@ -1,100 +1,190 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>文言語譯練習室</title>
-  <style>
-    body {
-      font-family: "Noto Sans TC", sans-serif;
-      background: #f7f4ed;
-      color: #333;
-      margin: 0;
-      padding: 24px;
-      text-align: center;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    main {
-      max-width: 600px;
-      margin: 50px auto;
-      padding: 30px;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px #00000012;
-    }
+<title>文言語譯練習室</title>
 
-    h1 { color: #526b50; }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    textarea {
-      width: 100%;
-      box-sizing: border-box;
-      min-height: 120px;
-      padding: 12px;
-      font-size: 16px;
-    }
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f6f3eb;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
 
-    button {
-      background: #526b50;
-      color: white;
-      padding: 12px 24px;
-      border: 0;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 15px;
-    }
+main {
+  max-width: 700px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #00000012;
+}
 
-    #result {
-      margin-top: 20px;
-      text-align: left;
-      line-height: 1.8;
-    }
-  </style>
+h1 {
+  color: #486548;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+}
+
+.question {
+  background: #f2f6ef;
+  padding: 20px;
+  border-left: 4px solid #638563;
+  margin: 25px 0;
+  line-height: 2;
+}
+
+textarea {
+  width: 100%;
+  height: 140px;
+  padding: 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+button {
+  background: #486548;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #354d35;
+}
+
+#result {
+  margin-top: 25px;
+  line-height: 1.9;
+}
+
+.score {
+  font-size: 24px;
+  font-weight: bold;
+  color: #486548;
+}
+
+.correct {
+  color: #26723d;
+}
+
+.missing {
+  color: #ad572a;
+}
+
+.notice {
+  background: #fff5df;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+</style>
 </head>
 
 <body>
-  <main>
-    <h1>文言語譯練習室</h1>
-    <p>DSE 十二篇指定文言經典語譯練習</p>
 
-    <h2>《出師表》</h2>
+<main>
 
-    <p>請將以下句子翻譯成白話文：</p>
+<h1>文言語譯練習室</h1>
 
-    <h3>先帝不以臣卑鄙，猥自枉屈。</h3>
+<p class="subtitle">
+DSE 十二篇指定文言經典語譯練習
+</p>
 
-    <textarea id="answer" placeholder="在這裡輸入你的語譯……"></textarea>
+<h2>《出師表》</h2>
 
-    <button onclick="checkAnswer()">提交答案</button>
+<label for="mode">選擇批改模式：</label>
 
-    <div id="result" aria-live="polite"></div>
-  </main>
+<select id="mode">
+  <option value="strict">DSE 嚴格模式</option>
+  <option value="learning">日常學習模式</option>
+</select>
 
-  <script>
-    function checkAnswer() {
-      const answer = document.getElementById("answer").value.trim();
-      const result = document.getElementById("result");
+<div class="question">
+  <strong>語譯題（3分）</strong>
+  <p>先帝不以臣卑鄙，猥自枉屈。</p>
+</div>
 
-      if (!answer) {
-        result.textContent = "請先輸入你的答案。";
-        return;
-      }
+<label for="answer">請輸入你的白話語譯：</label>
 
-      result.innerHTML = `
-        <h3>參考語譯</h3>
-        <p>先帝不因為我身分低微、見識淺陋，
-        反而屈尊親自來拜訪我。</p>
+<textarea
+  id="answer"
+  placeholder="請在這裡輸入完整語譯……"
+></textarea>
 
-        <h3>評分要點</h3>
-        <ul>
-          <li>不以：不因為</li>
-          <li>卑鄙：身分低微、見識淺陋</li>
-          <li>猥自枉屈：屈尊親自來訪</li>
-        </ul>
+<button type="button" onclick="checkAnswer()">
+提交答案
+</button>
 
-        <p><strong>注意：</strong>
-        目前是示範版本，尚未啟用自動評分。</p>
-      `;
-    }
-  </script>
-</body>
-</html>
+<div id="result" aria-live="polite"></div>
+
+</main>
+
+<script>
+
+const markingPoints = [
+  {
+    name: "不以",
+    meaning: "不因為",
+    strict: [
+      "不因為",
+      "沒有因為",
+      "不因",
+      "並不因為"
+    ],
+    learning: [
+      "不因為",
+      "沒有因為",
+      "不因",
+      "並不因為",
+      "不會因為",
+      "沒有因"
+    ]
+  },
+  {
+    name: "卑鄙",
+    meaning: "身分低微、見識淺陋",
+    strict: [
+      ["身分低微", "身份低微", "地位低微", "身分卑微", "身份卑微", "地位卑微", "出身低微"],
+      ["見識淺陋", "見識短淺", "見識淺薄", "學識淺薄", "才疏學淺"]
+    ],
+    learning: [
+      ["身分低微", "身份低微", "地位低微", "身分卑微", "身份卑微", "地位卑微", "出身低微", "地位不高"],
+      ["見識淺陋", "見識短淺", "見識淺薄", "學識淺薄", "才疏學淺", "知識不多", "沒有學問"]
+    ]
+  },
+  {
+    name: "猥自枉屈",
+    meaning: "屈尊親自來拜訪",
+    strict: [
+      ["屈尊", "降低身分", "降低身份", "屈身"],
+      ["親自", "親身"],
+      ["拜訪", "探訪", "來訪", "看望", "來見", "造訪"]
+    ],
+    learning: [
